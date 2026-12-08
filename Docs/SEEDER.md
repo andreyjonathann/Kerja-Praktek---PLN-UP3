@@ -16,10 +16,10 @@ php artisan db:seed --class=TargetTahunanSeeder
 ```
 
 ## Apakah Aman Dijalankan Berkali-kali? (Idempotent)
-**SANGAT AMAN.** 
-Seeder ini menggunakan logika `TargetTahunan::updateOrCreate()` berdasarkan `bidang`, `indikator`, dan `tahun`.
-Artinya:
-- Jika target belum ada di database, seeder akan **membuatnya**.
-- Jika target sudah ada (meskipun Anda sudah pernah mengubah nilainya secara manual lewat Panel Kelola Target), seeder **TIDAK AKAN MENDUPLIKASI** baris tersebut. Seeder hanya akan memperbarui strukturnya dengan aman.
+**Ya.** Seeder memakai `insertOrIgnore` dengan kunci unik `(bidang, indikator, tahun)`:
+- Target yang belum ada → **dibuat**.
+- Target yang sudah ada (termasuk yang sudah diubah lewat Panel Kelola Target) → **dibiarkan, tidak ditimpa**.
 
-*(Catatan: Auto-run seeder dari API secara diam-diam telah dinonaktifkan untuk mencegah seeder tereksekusi tanpa sepengetahuan Anda. Seeder kini murni dijalankan secara manual oleh developer).*
+Untuk *mengganti* nilai target yang sudah ada, ubah lewat Panel Kelola Target, bukan lewat seeder.
+
+Lihat juga `Docs/DATABASE.md` untuk setup database dan peta struktur data.

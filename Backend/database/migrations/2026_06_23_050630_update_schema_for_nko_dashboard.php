@@ -88,6 +88,9 @@ return new class extends Migration
 
     public function down(): void
     {
-        // 
+        // Reverse of up(): children (FK → periode) first.
+        foreach (['rekap_nko', 'kinerja_keuangan', 'kinerja_pemasaran', 'kinerja_niaga', 'kinerja_transaksi_energi', 'kinerja_aset', 'kinerja_jaringan', 'target_tahunan', 'periode'] as $t) {
+            Schema::dropIfExists($t);
+        }
     }
 };

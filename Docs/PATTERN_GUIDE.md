@@ -78,9 +78,9 @@ Standar baku:
 | RPT G | Fungsional lengkap, tapi pakai SweetAlert2 + form inline | Sedang (migrasi konfirmasi hapus) |
 | Gangguan TM | Tidak ada fitur Hapus | Sedang |
 | Gangguan Switching | Tidak ada fitur Hapus, warna tombol tidak baku | Sedang |
-| ENS | Modal tidak diekstrak, tanpa tombol aksi | Tinggi |
-| SRDAG | Tidak ada modal sama sekali | Tinggi |
-| MVOD | Tidak ada modal sama sekali | Tinggi |
-| MTTR Siaga 1 | Tidak ada modal sama sekali | Tinggi |
+| ENS | Modal sudah diekstrak (`EnsDetailModal`) — cek ulang checklist | Verifikasi |
+| SRDAG | Modal ada (`SrdagDetailModal`) — cek ulang checklist | Verifikasi |
+| MVOD | Modal ada (`MvodDetailModal`) — cek ulang checklist | Verifikasi |
+| MTTR Siaga 1 | Modal ada (`MttrDetailModal`) — cek ulang checklist | Verifikasi |
 
 *Urutan pengerjaan disarankan: selesaikan dulu modul yang "Tinggi" (SRDAG, MVOD, MTTR, ENS) karena belum punya fungsi apa pun, baru masuk ke "Sedang" (Gangguan TM, Gangguan Switching, RPT G cleanup).*

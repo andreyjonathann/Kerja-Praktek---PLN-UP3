@@ -35,10 +35,11 @@ class TargetGantiMeterService
         ];
 
         // Sum daily targets
+        // Grouped in PHP (≤366 rows/year) so it runs on both PostgreSQL and SQLite.
         $dailySums = TargetGantiMeterHarian::whereYear('tanggal', $tahun)
-            ->selectRaw('EXTRACT(MONTH FROM tanggal) as bulan, SUM(target_unit) as total')
-            ->groupBy('bulan')
-            ->pluck('total', 'bulan')
+            ->get(['tanggal', 'target_unit'])
+            ->groupBy(fn ($row) => \Carbon\Carbon::parse($row->tanggal)->month)
+            ->map(fn ($rows) => $rows->sum('target_unit'))
             ->toArray();
 
         // Update monthly targets if not overridden

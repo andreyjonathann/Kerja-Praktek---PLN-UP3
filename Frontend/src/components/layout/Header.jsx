@@ -110,7 +110,6 @@ export default function Header({ onMenuToggle, onRefresh, refreshing }) {
           const isSemester = 
             location.pathname === '/nko' ||
             location.pathname === '/trend-nko' ||
-            location.pathname === '/k3/laporan' ||
             location.pathname === '/k3/manajemen' ||
             location.pathname.startsWith('/k3/assessment') ||
             location.pathname === '/k3/dashboard' ||

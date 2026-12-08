@@ -16,19 +16,6 @@ export const ROLES = {
   PIC_K3: 'pic_k3',
 }
 
-const FALLBACK_USERS = [
-  { id: 1, name: 'Administrator', username: 'admin', email: 'admin@pln.co.id', role: 'admin', up3: 'UP3 Kebon Jeruk', is_active: true },
-  { id: 2, name: 'PIC Pengadaan', username: 'pic_pengadaan', email: 'pengadaan@pln.co.id', role: 'pic_pengadaan', up3: 'UP3 Kebon Jeruk', is_active: true },
-  { id: 3, name: 'PIC Jaringan', username: 'pic_jaringan', email: 'jaringan@pln.co.id', role: 'pic_jaringan', up3: 'UP3 Kebon Jeruk', is_active: true },
-  { id: 4, name: 'PIC Transaksi Energi', username: 'pic_transaksi_energi', email: 'te@pln.co.id', role: 'pic_transaksi_energi', up3: 'UP3 Kebon Jeruk', is_active: true },
-  { id: 5, name: 'PIC Niaga', username: 'pic_niaga', email: 'niaga@pln.co.id', role: 'pic_niaga', up3: 'UP3 Kebon Jeruk', is_active: true },
-  { id: 6, name: 'PIC Pemasaran', username: 'pic_pemasaran', email: 'pemasaran@pln.co.id', role: 'pic_pemasaran', up3: 'UP3 Kebon Jeruk', is_active: true },
-  { id: 7, name: 'PIC Keuangan', username: 'pic_keuangan', email: 'keuangan@pln.co.id', role: 'pic_keuangan', up3: 'UP3 Kebon Jeruk', is_active: true },
-  { id: 8, name: 'PIC K3', username: 'pic_k3', email: 'k3@pln.co.id', role: 'pic_k3', up3: 'UP3 Kebon Jeruk', is_active: true },
-  { id: 9, name: 'PIC Aset', username: 'pic_aset', email: 'aset@pln.co.id', role: 'pic_aset', up3: 'UP3 Kebon Jeruk', is_active: true },
-  { id: 10, name: 'Manager UP3', username: 'manager', email: 'manager@pln.co.id', role: 'manager', up3: 'UP3 Kebon Jeruk', is_active: true },
-]
-
 export function AuthProvider({ children }) {
   const [user, setUser]       = useState(null)
   const [loading, setLoading] = useState(true)
@@ -52,20 +39,6 @@ export function AuthProvider({ children }) {
       setUser(userData)
       return { success: true }
     } catch (err) {
-      // Check fallback users if backend API returns error (or database is not seeded/connected locally)
-      const input = (email || '').trim().toLowerCase()
-      const foundUser = FALLBACK_USERS.find(
-        u => u.username.toLowerCase() === input || u.email.toLowerCase() === input
-      )
-
-      if (foundUser) {
-        const dummyToken = 'sigap-fallback-token-' + Date.now()
-        localStorage.setItem('sigap_token', dummyToken)
-        localStorage.setItem('sigap_user', JSON.stringify(foundUser))
-        setUser(foundUser)
-        return { success: true }
-      }
-
       const message = err.response?.data?.message || 'Login gagal. Periksa kredensial Anda.'
       return { success: false, message }
     }
@@ -116,14 +89,6 @@ export function AuthProvider({ children }) {
     setUser(null)
   }
 
-  // Demo: switch role without real login (for presentations)
-  const switchRole = (role) => {
-    if (!user) return
-    const updated = { ...user, role }
-    setUser(updated)
-    localStorage.setItem('sigap_user', JSON.stringify(updated))
-  }
-
   const isAdmin   = user?.role === ROLES.ADMIN
   const isManager = user?.role === ROLES.MANAGER
   const isAdminK3 = user?.role === ROLES.PIC_K3 || user?.role === ROLES.ADMIN
@@ -131,7 +96,7 @@ export function AuthProvider({ children }) {
   const isViewer  = !!user
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, sendOtp, registerUser, resetPassword, logout, switchRole, isAdmin, isManager, isAdminK3, isPic, isViewer }}>
+    <AuthContext.Provider value={{ user, loading, login, sendOtp, registerUser, resetPassword, logout, isAdmin, isManager, isAdminK3, isPic, isViewer }}>
       {children}
     </AuthContext.Provider>
   )

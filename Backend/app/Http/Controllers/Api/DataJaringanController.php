@@ -261,8 +261,8 @@ class DataJaringanController extends Controller
         }
 
         $request->validate([
-            'periode_id' => 'required', // This is actually bulan from the frontend
-            'tahun' => 'required'
+            'periode_id' => 'required|integer|between:1,12', // This is actually bulan from the frontend
+            'tahun' => 'required|integer'
         ]);
 
         $periode = Periode::firstOrCreate([
@@ -353,51 +353,5 @@ class DataJaringanController extends Controller
         $ens->delete();
 
         return response()->json(['success' => true, 'message' => 'Data ENS berhasil dihapus']);
-    }
-
-    public function saveGangguan(Request $request)
-    {
-        $user = auth()->user();
-        if (!$user || !in_array($user->role, ['pic_jaringan', 'admin'])) {
-            return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
-        }
-        $request->validate(['periode_id' => 'required']);
-        $gg = GangguanBulanan::firstOrNew(['periode_id' => $request->periode_id]);
-        $gg->fill($request->all());
-        $gg->save();
-        return response()->json(['message' => 'Data Gangguan Bulanan tersimpan']);
-    }
-
-    public function saveGangguanList(Request $request)
-    {
-        $user = auth()->user();
-        if (!$user || !in_array($user->role, ['pic_jaringan', 'admin'])) {
-            return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
-        }
-        $request->validate([
-            'tahun' => 'required',
-            'bulan' => 'required',
-            'penyulang' => 'required'
-        ]);
-        $gg = new GangguanList();
-        $gg->fill($request->all());
-        $gg->save();
-        return response()->json(['message' => 'Data Log Gangguan tersimpan']);
-    }
-
-    public function getGangguanList(Request $request)
-    {
-        $tahun = $request->input('tahun', 2026);
-        return response()->json(GangguanList::where('tahun', $tahun)->get());
-    }
-
-    public function deleteGangguanList($id)
-    {
-        $user = auth()->user();
-        if (!$user || !in_array($user->role, ['pic_jaringan', 'admin'])) {
-            return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
-        }
-        GangguanList::destroy($id);
-        return response()->json(['message' => 'Data terhapus']);
     }
 }
