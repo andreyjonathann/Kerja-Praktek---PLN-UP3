@@ -35,7 +35,7 @@ use App\Http\Middleware\RestrictPengadaanWrites;
 
 /*
 | Aturan akses:
-|  - Publik (tanpa login): login, GET /targets, GET /kinerja/{bidang}  → dashboard publik, JANGAN dihapus.
+|  - Publik (tanpa login): login, send-otp, register, forgot/reset-password (dilindungi OTP), GET /targets, GET /kinerja/{bidang}  → dashboard publik, JANGAN dihapus.
 |  - Semua route lain butuh auth:sanctum. Route tulis juga memakai block_perencanaan.
 |  - Jangan pernah mendaftarkan POST/PUT/DELETE di luar grup auth (lihat audit Des 2026).
 |  - Frontend memanggil /kinerja & /targets dengan DAN tanpa prefix /v1 — keduanya harus ada.
@@ -43,6 +43,10 @@ use App\Http\Middleware\RestrictPengadaanWrites;
 
 // ── Publik ──────────────────────────────────────────────────────────────────
 Route::post('/auth/login', [AuthController::class, 'login']);
+Route::post('/auth/send-otp', [AuthController::class, 'sendOtp']);
+Route::post('/auth/register', [AuthController::class, 'register']);
+Route::post('/auth/forgot-password', [AuthController::class, 'resetPassword']);
+Route::post('/auth/reset-password', [AuthController::class, 'resetPassword']);
 Route::get('/targets', [TargetTahunanController::class, 'index']);
 Route::get('/kinerja/{bidang}', [KinerjaController::class, 'index']);
 

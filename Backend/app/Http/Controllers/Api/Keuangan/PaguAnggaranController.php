@@ -34,9 +34,13 @@ class PaguAnggaranController extends Controller
             ->orderBy('pagu_anggarans.created_at')
             ->get();
 
-        // Build totals
-        $totalSkki = $rows->where('skko_skki', 'SKKI')->sum('nominal');
-        $totalSkko = $rows->where('skko_skki', 'SKKO')->sum('nominal');
+        // Build totals (Net Pagu = awal + penambahan - pengurangan)
+        $totalSkki = $rows->where('skko_skki', 'SKKI')->reduce(function ($acc, $r) {
+            return $acc + ($r->jenis_transaksi === 'pengurangan' ? -$r->nominal : $r->nominal);
+        }, 0);
+        $totalSkko = $rows->where('skko_skki', 'SKKO')->reduce(function ($acc, $r) {
+            return $acc + ($r->jenis_transaksi === 'pengurangan' ? -$r->nominal : $r->nominal);
+        }, 0);
 
         return response()->json([
             'rows'        => $rows,
@@ -65,6 +69,14 @@ class PaguAnggaranController extends Controller
             'nominal'         => 'required|numeric|min:1',
             'keterangan'      => 'nullable|string|max:255',
         ]);
+
+        // Business rule: SKKO hanya untuk A0, SKKI hanya untuk B1/B2/B3
+        if ($validated['skko_skki'] === 'SKKO' && $validated['klasifikasi'] !== 'A0') {
+            return response()->json(['message' => 'SKKO hanya dapat menggunakan klasifikasi A0.'], 422);
+        }
+        if ($validated['skko_skki'] === 'SKKI' && $validated['klasifikasi'] === 'A0') {
+            return response()->json(['message' => 'SKKI tidak dapat menggunakan klasifikasi A0 (hanya SKKO).'], 422);
+        }
 
         $id = DB::table('pagu_anggarans')->insertGetId([
             'tahun'           => $validated['tahun'],
