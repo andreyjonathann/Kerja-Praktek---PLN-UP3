@@ -1,19 +1,25 @@
+# Dump & backup database
 *.backup
+*.sql
+*.dump
 
-Backend/*.sql
-Backend/*.dump
-Backend/test.php
-Backend/scratch.php
-Backend/query_susut.php
-Backend/test_susut_post.php
-Backend/test_tinker.php
-Backend/targets.json
-Backend/targets_output.txt
-backup_pln_dashboard.sql
-
-# Scratch & debug files
-test_*.php
-scratch_*.php
-temp_*.json
+# Skrip sekali pakai, diff, catatan sementara — jangan di-commit
+/scratch/
+/*.js
+/*.txt
+/package-lock.json
 *.diff
-cleanup.php
+diff*.txt
+Backend/check_*.php
+Backend/test_*.php
+Backend/scratch*.php
+Backend/q.php
+Backend/*.json
+!Backend/composer.json
+!Backend/package.json
+!Backend/package-lock.json
+Frontend/*.txt
+Frontend/*.cjs
+temp_*.json
+
+.DS_Store

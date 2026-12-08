@@ -78,7 +78,8 @@ class KinerjaController extends Controller
         ];
 
         $user = $request->user();
-        if ($user && $user->role !== 'admin') {
+        if (!$user) return response()->json(['message' => 'Unauthenticated.'], 401);
+        if ($user->role !== 'admin') {
             $allowedRole = $roleMap[strtolower($bidang)] ?? null;
             if ($user->role !== $allowedRole) {
                 return response()->json(['message' => 'Anda tidak berwenang mengakses data bidang ini.'], 403);
@@ -185,7 +186,8 @@ class KinerjaController extends Controller
         ];
 
         $user = $request->user();
-        if ($user && $user->role !== 'admin') {
+        if (!$user) return response()->json(['message' => 'Unauthenticated.'], 401);
+        if ($user->role !== 'admin') {
             $allowedRole = $roleMap[strtolower($bidang)] ?? null;
             if ($user->role !== $allowedRole) {
                 return response()->json(['message' => 'Anda tidak berwenang mengakses data bidang ini.'], 403);

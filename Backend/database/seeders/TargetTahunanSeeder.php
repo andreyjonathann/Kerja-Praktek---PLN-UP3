@@ -10,12 +10,8 @@ class TargetTahunanSeeder extends Seeder
 {
     public function run(): void
     {
-        // Clear existing data to avoid duplicates
-        DB::table('target_tahunan')->truncate();
-
         $data = [
             [
-                'id' => 8,
                 'bidang' => 'Pemasaran',
                 'indikator' => 'Pendapatan BP',
                 'satuan' => 'Rp Miliar',
@@ -38,7 +34,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 9,
                 'bidang' => 'Aset',
                 'indikator' => 'Pengembangan Aset Distribusi',
                 'satuan' => 'Unit',
@@ -61,7 +56,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 10,
                 'bidang' => 'Keuangan',
                 'indikator' => 'Pengendalian Anggaran',
                 'satuan' => '%',
@@ -84,7 +78,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 11,
                 'bidang' => 'Niaga',
                 'indikator' => 'Penghapusan PRR',
                 'satuan' => 'Rp Miliar',
@@ -107,7 +100,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 12,
                 'bidang' => 'Pemasaran',
                 'indikator' => 'Penjualan',
                 'satuan' => 'GWh',
@@ -130,7 +122,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 47,
                 'bidang' => 'Transaksi Energi',
                 'indikator' => 'Ganti Meter',
                 'satuan' => 'Unit',
@@ -153,7 +144,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => '{"jul":false}',
             ],
             [
-                'id' => 1,
                 'bidang' => 'Jaringan',
                 'indikator' => 'Rating Negatif PLN Mobile',
                 'satuan' => '%',
@@ -176,7 +166,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 24,
                 'bidang' => 'Jaringan',
                 'indikator' => 'MTTR Siaga 1',
                 'satuan' => '%',
@@ -199,7 +188,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => '{"jan":true,"feb":true,"mar":true,"apr":true,"mei":true}',
             ],
             [
-                'id' => 28,
                 'bidang' => 'Jaringan',
                 'indikator' => 'Gangguan TM > 5 Menit',
                 'satuan' => null,
@@ -222,7 +210,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 31,
                 'bidang' => 'Jaringan',
                 'indikator' => 'Gangguan Trafo',
                 'satuan' => 'Kali',
@@ -245,7 +232,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 32,
                 'bidang' => 'Jaringan',
                 'indikator' => 'MVOD - SLA Gardu Induk',
                 'satuan' => 'Menit',
@@ -268,7 +254,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 33,
                 'bidang' => 'Jaringan',
                 'indikator' => 'MVOD - SLA JTM',
                 'satuan' => 'Menit',
@@ -291,7 +276,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 34,
                 'bidang' => 'Jaringan',
                 'indikator' => 'MVOD - SLA Gardu Distribusi',
                 'satuan' => 'Menit',
@@ -314,7 +298,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 35,
                 'bidang' => 'Jaringan',
                 'indikator' => 'MVOD - SLA Gardu Induk',
                 'satuan' => 'Menit',
@@ -337,7 +320,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 36,
                 'bidang' => 'Jaringan',
                 'indikator' => 'MVOD - SLA JTM',
                 'satuan' => 'Menit',
@@ -360,7 +342,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 37,
                 'bidang' => 'Jaringan',
                 'indikator' => 'MVOD - SLA Gardu Distribusi',
                 'satuan' => 'Menit',
@@ -383,7 +364,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 41,
                 'bidang' => 'Jaringan',
                 'indikator' => 'MVOD - SLA Gardu Induk',
                 'satuan' => 'Menit',
@@ -406,7 +386,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 42,
                 'bidang' => 'Jaringan',
                 'indikator' => 'MVOD - SLA JTM',
                 'satuan' => 'Menit',
@@ -429,7 +408,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 43,
                 'bidang' => 'Jaringan',
                 'indikator' => 'MVOD - SLA Gardu Distribusi',
                 'satuan' => 'Menit',
@@ -452,7 +430,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 48,
                 'bidang' => 'Transaksi Energi',
                 'indikator' => 'Ganti Meter',
                 'satuan' => null,
@@ -475,7 +452,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 45,
                 'bidang' => 'Transaksi Energi',
                 'indikator' => 'Perolehan kWh P2TL',
                 'satuan' => 'kWh',
@@ -498,7 +474,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => '{"jan":true,"feb":true,"mar":true,"apr":true,"mei":true,"jun":true,"jul":true,"agu":true}',
             ],
             [
-                'id' => 2,
                 'bidang' => 'Pemasaran',
                 'indikator' => 'Daya Tersambung',
                 'satuan' => 'MVA',
@@ -521,7 +496,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 22,
                 'bidang' => 'Jaringan',
                 'indikator' => 'Gangguan TM',
                 'satuan' => 'Kali',
@@ -544,7 +518,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 3,
                 'bidang' => 'Pemasaran',
                 'indikator' => 'PLN Mobile Transaksi',
                 'satuan' => 'kali',
@@ -567,7 +540,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 30,
                 'bidang' => 'Jaringan',
                 'indikator' => 'Gangguan Switching',
                 'satuan' => 'Kali',
@@ -590,7 +562,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 4,
                 'bidang' => 'Niaga',
                 'indikator' => 'Pelunasan PRR & Piutang',
                 'satuan' => 'Rp Miliar',
@@ -613,7 +584,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 5,
                 'bidang' => 'Aset',
                 'indikator' => 'Penambahan Aset Fisik AI',
                 'satuan' => 'Unit',
@@ -636,7 +606,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 6,
                 'bidang' => 'Aset',
                 'indikator' => 'Penambahan Aset RUPTL',
                 'satuan' => 'Unit',
@@ -659,7 +628,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 7,
                 'bidang' => 'Pemasaran',
                 'indikator' => 'Jumlah Pelanggan',
                 'satuan' => 'plg',
@@ -682,7 +650,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 38,
                 'bidang' => 'Jaringan',
                 'indikator' => 'MVOD - SLA Gardu Induk',
                 'satuan' => 'Menit',
@@ -705,7 +672,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 39,
                 'bidang' => 'Jaringan',
                 'indikator' => 'MVOD - SLA JTM',
                 'satuan' => 'Menit',
@@ -728,7 +694,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 40,
                 'bidang' => 'Jaringan',
                 'indikator' => 'MVOD - SLA Gardu Distribusi',
                 'satuan' => 'Menit',
@@ -751,7 +716,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 29,
                 'bidang' => 'Jaringan',
                 'indikator' => 'Gangguan TM < 5 Menit',
                 'satuan' => null,
@@ -774,7 +738,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 44,
                 'bidang' => 'test',
                 'indikator' => 'test',
                 'satuan' => 'test',
@@ -797,7 +760,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 26,
                 'bidang' => 'Jaringan',
                 'indikator' => 'RPT G (Tanpa CT)',
                 'satuan' => 'Menit',
@@ -820,7 +782,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 14,
                 'bidang' => 'Pemasaran',
                 'indikator' => 'PLN Mobile Nilai',
                 'satuan' => 'Rp Miliar',
@@ -843,7 +804,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 15,
                 'bidang' => 'Jaringan',
                 'indikator' => 'SAIDI',
                 'satuan' => 'menit/pelanggan',
@@ -866,7 +826,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 16,
                 'bidang' => 'Jaringan',
                 'indikator' => 'SAIFI',
                 'satuan' => 'kali/pelanggan',
@@ -889,7 +848,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 17,
                 'bidang' => 'Keuangan',
                 'indikator' => 'Saldo Rata-Rata Akhir Bulan',
                 'satuan' => 'Rp Miliar',
@@ -912,7 +870,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 18,
                 'bidang' => 'Keuangan',
                 'indikator' => 'Success Rate',
                 'satuan' => '%',
@@ -935,7 +892,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 19,
                 'bidang' => 'Transaksi Energi',
                 'indikator' => 'Susut',
                 'satuan' => '%',
@@ -958,7 +914,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => '{"jan":true,"feb":true,"mar":true,"apr":true,"mei":true,"jun":true,"jul":true,"agu":true,"sep":true,"okt":true,"nov":true,"des":true}',
             ],
             [
-                'id' => 20,
                 'bidang' => 'Niaga',
                 'indikator' => 'Saldo Akhir',
                 'satuan' => 'Laporan',
@@ -981,7 +936,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 21,
                 'bidang' => 'Jaringan',
                 'indikator' => 'ENS',
                 'satuan' => 'MWh',
@@ -1004,7 +958,6 @@ class TargetTahunanSeeder extends Seeder
                 'is_override' => null,
             ],
             [
-                'id' => 27,
                 'bidang' => 'Jaringan',
                 'indikator' => 'SRDAG',
                 'satuan' => 'Kali',
@@ -1028,11 +981,9 @@ class TargetTahunanSeeder extends Seeder
             ],
         ];
 
-        // Insert in chunks to avoid large query errors
-        $chunks = array_chunk($data, 50);
-        foreach ($chunks as $chunk) {
-            DB::table('target_tahunan')->insert($chunk);
-        }
+        // Idempotent: only inserts (bidang, indikator, tahun) rows that don't exist yet,
+        // so targets edited via Kelola Target are never overwritten. No explicit ids → pg sequence stays in sync.
+        DB::table('target_tahunan')->insertOrIgnore($data);
 
         // Sync all targets to the respective module tables
         $targets = \App\Models\TargetTahunan::all();
