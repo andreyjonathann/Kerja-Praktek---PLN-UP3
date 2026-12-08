@@ -7,8 +7,6 @@ export const k3AssessmentService = {
   // Assessments CRUD
   getAssessments: ({ tahun, semester }) => api.get(`/k3/assessments/${tahun}/${semester}`).then(res => res.data.data),
   createAssessment: (data) => api.post('/k3/assessments', data).then(res => res.data.data),
-  getAssessmentById: (id) => api.get(`/k3/assessments/${id}`).then(res => res.data.data),
-  updateAssessment: (id, details) => api.put(`/k3/assessments/${id}`, { details }).then(res => res.data.data),
   bulkAssessment: (period, assessments) => api.post('/k3/assessments/bulk', { period, assessments }).then(res => res.data),
   
   // Workflow

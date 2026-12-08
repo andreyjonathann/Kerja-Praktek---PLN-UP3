@@ -101,12 +101,10 @@ import K3DashboardPage         from '@/pages/K3/Dashboard'
 import K3SelfAssessmentPage    from '@/pages/K3/SelfAssessment'
 import K3LmcPage               from '@/pages/K3/Lmc'
 import AssessmentInputPage     from '@/pages/K3/AssessmentInput'
-import K3SelfAssessmentDetailPage from '@/pages/K3/SelfAssessment/Detail'
 import K3KegiatanPage          from '@/pages/K3/Kegiatan'
 import K3TemuanPage from '@/pages/K3/Temuan'
 import K3NkoPage from '@/pages/K3/Nko'
 import K3ApprovalPage from '@/pages/K3/Approval'
-import K3LaporanPage from '@/pages/K3/Laporan'
 import K3ManajemenPage from '@/pages/K3/Manajemen'
 import K3DokumenPage from '@/pages/K3/Dokumen'
 import K3NotifikasiPage from '@/pages/K3/Notifikasi'
@@ -752,41 +750,10 @@ export default function App() {
                 </ProtectedRoute>
               } />
 
-              {/* ── K3 Maturity Level Routes ─────────────────────────── */}
-              <Route path="/k3/dashboard" element={
-                <ProtectedRoute>
-                  <K3DashboardPage />
-                </ProtectedRoute>
-              } />
-
-              <Route path="/k3/assessment/:category" element={
-                <ProtectedRoute>
-                  <K3SelfAssessmentPage />
-                </ProtectedRoute>
-              } />
-              <Route path="/k3/assessment/:category/:criteriaId" element={
-                <ProtectedRoute>
-                  <K3SelfAssessmentDetailPage />
-                </ProtectedRoute>
-              } />
+              {/* ── K3 Maturity Level Routes (dashboard/assessment/temuan/kegiatan didefinisikan di blok K3 atas) ── */}
               <Route path="/k3/approval" element={
                 <ProtectedRoute>
                   <K3ApprovalPage />
-                </ProtectedRoute>
-              } />
-              <Route path="/k3/temuan" element={
-                <ProtectedRoute>
-                  <K3TemuanPage />
-                </ProtectedRoute>
-              } />
-              <Route path="/k3/kegiatan" element={
-                <ProtectedRoute>
-                  <K3KegiatanPage />
-                </ProtectedRoute>
-              } />
-              <Route path="/k3/laporan" element={
-                <ProtectedRoute>
-                  <K3LaporanPage />
                 </ProtectedRoute>
               } />
               <Route path="/k3/manajemen" element={

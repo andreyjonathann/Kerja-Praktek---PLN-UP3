@@ -5,7 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use App\Constants\Up3Constants;
 
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
@@ -53,18 +54,11 @@ class User extends Authenticatable
     }
 
     /**
-     * Get daily KPI inputs created by this user.
+     * Single-tenant default: users without an up3 (e.g. admin) act on DEFAULT_UP3,
+     * so every controller reading $user->up3 gets a valid value instead of null.
      */
-    public function dailyKpiInputs(): HasMany
+    protected function up3(): Attribute
     {
-        return $this->hasMany(DailyKpiInput::class, 'pic_user_id');
-    }
-
-    /**
-     * Get audit logs performed by this user.
-     */
-    public function kpiLogs(): HasMany
-    {
-        return $this->hasMany(KpiLog::class, 'user_id');
+        return Attribute::get(fn ($value) => $value ?: Up3Constants::DEFAULT_UP3);
     }
 }

@@ -221,7 +221,6 @@ Route::middleware('api')->group(function () {
         // K3 — temuan
         Route::get('/k3/findings', [K3FindingController::class, 'index']);
         Route::post('/k3/findings', [K3FindingController::class, 'store']);
-        Route::get('/k3/findings/{id}', [K3FindingController::class, 'show']);
         Route::put('/k3/findings/{id}', [K3FindingController::class, 'update']);
         Route::delete('/k3/findings/{id}', [K3FindingController::class, 'destroy']);
         Route::patch('/k3/findings/{id}/status', [K3FindingController::class, 'changeStatus']);
@@ -237,7 +236,6 @@ Route::middleware('api')->group(function () {
 
         // Jaringan — dashboard, rating negatif, gangguan TM (baca)
         Route::get('/jaringan/dashboard', [DataJaringanController::class, 'getDashboardData']);
-        Route::get('/jaringan/gangguan-list', [DataJaringanController::class, 'getGangguanList']);
         Route::get('/jaringan/rating-negatif', [RatingNegatifController::class, 'index']);
         Route::get('/jaringan/rating-negatif/rekap', [RatingNegatifController::class, 'rekap']);
         Route::get('/jaringan/rating-negatif/yoy', [RatingNegatifController::class, 'yoy']);
@@ -256,9 +254,6 @@ Route::middleware('api')->group(function () {
         Route::delete('/jaringan/ens', [DataJaringanController::class, 'deleteEns']);
         Route::put('/jaringan/ens/{id}', [DataJaringanController::class, 'updateEns']);
         Route::delete('/jaringan/ens/{id}', [DataJaringanController::class, 'destroyEns']);
-        Route::post('/jaringan/gangguan', [DataJaringanController::class, 'saveGangguan']);
-        Route::post('/jaringan/gangguan-list', [DataJaringanController::class, 'saveGangguanList']);
-        Route::delete('/jaringan/gangguan-list/{id}', [DataJaringanController::class, 'deleteGangguanList']);
 
         Route::post('/jaringan/rating-negatif', [RatingNegatifController::class, 'store']);
         Route::delete('/jaringan/rating-negatif/{id}', [RatingNegatifController::class, 'destroy']);

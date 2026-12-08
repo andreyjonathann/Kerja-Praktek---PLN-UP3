@@ -87,8 +87,8 @@ class KinerjaController extends Controller
         }
 
         $request->validate([
-            'periode_id' => 'required', // this is actually bulan
-            'tahun' => 'required'
+            'periode_id' => 'required|integer|between:1,12', // this is actually bulan
+            'tahun' => 'required|integer'
         ]);
 
         $bulan = $request->periode_id;
